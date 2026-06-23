@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>The Eight Limbs Fight Club | Muay Thai Chennai</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap');
 /* Offline fallback — Impact mimics Bebas Neue, Arial Narrow mimics Barlow Condensed */
@@ -24,6 +25,8 @@
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--black);color:var(--white);font-family:var(--f-body);overflow-x:hidden;cursor:none}
+a, button, .limb, .prog-card, .price-card, .gi, .loc-item { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
 
 /* ── CURSOR ── */
 #cur{width:10px;height:10px;background:var(--red-bright);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;top:0;left:0;transition:width .2s,height .2s,background .2s}
@@ -125,12 +128,16 @@ nav.scrolled{background:rgba(6,6,6,.98);border-bottom-color:var(--red)}
 .btn{font-family:var(--f-cond);font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase;padding:16px 34px;text-decoration:none;cursor:pointer;border:none;position:relative;overflow:hidden;transition:all .3s;clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);display:inline-flex;align-items:center;gap:8px}
 .btn::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.1);transform:translateX(-110%);transition:transform .4s}
 .btn:hover::before{transform:translateX(0)}
+.btn:active{transform:scale(0.95)}
 .btn-red{background:var(--red);color:var(--white);box-shadow:0 0 0 rgba(200,16,46,0)}
 .btn-red:hover{background:var(--red-bright);box-shadow:0 0 30px rgba(200,16,46,.6),0 0 60px rgba(200,16,46,.25);transform:translateY(-2px)}
+.btn-red:active{transform:scale(0.95)}
 .btn-ghost{background:transparent;color:var(--white);border:1px solid rgba(240,236,228,.3)}
 .btn-ghost:hover{border-color:var(--red);color:var(--red);box-shadow:0 0 20px rgba(200,16,46,.3);transform:translateY(-2px)}
+.btn-ghost:active{transform:scale(0.95)}
 .btn-gold{background:transparent;color:var(--gold);border:1px solid var(--gold)}
 .btn-gold:hover{background:var(--gold);color:var(--black);box-shadow:0 0 20px rgba(212,160,23,.5);transform:translateY(-2px)}
+.btn-gold:active{transform:scale(0.95)}
 .btn-block{width:100%;justify-content:center;font-size:15px;padding:20px}
 
 /* Ripple */
@@ -172,6 +179,7 @@ section{position:relative;z-index:2}
 .limb{background:var(--dark2);border:1px solid rgba(200,16,46,.1);padding:18px 10px;text-align:center;cursor:pointer;transition:all .3s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);position:relative;overflow:hidden}
 .limb::after{content:'';position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(to top,rgba(200,16,46,.14),transparent);transition:height .4s}
 .limb:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 8px 28px rgba(200,16,46,.28)}
+.limb:active{transform:scale(0.95)}
 .limb:hover::after{height:100%}
 .limb-ico{font-size:26px;margin-bottom:7px;display:block;transition:transform .3s}
 .limb:hover .limb-ico{transform:scale(1.25) rotate(6deg)}
@@ -226,8 +234,8 @@ section{position:relative;z-index:2}
 .coach-portrait{position:relative}
 .coach-portrait-inner{background:var(--dark2);border:1px solid rgba(200,16,46,.2);aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer}
 .coach-portrait-inner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(200,16,46,.1),transparent 70%);z-index:1}
-.coach-emoji{font-size:140px;filter:grayscale(30%);transition:all .5s;position:relative;z-index:2}
-.coach-portrait-inner:hover .coach-emoji{transform:scale(1.08);filter:grayscale(0%)}
+.coach-emoji{font-size:140px;color:var(--gold);filter:grayscale(30%);transition:all .5s;position:relative;z-index:2}
+.coach-portrait-inner:hover .coach-emoji{transform:scale(1.08);filter:grayscale(0%);color:var(--red)}
 .coach-portrait-inner:hover{border-color:var(--red);box-shadow:0 0 60px rgba(200,16,46,.3)}
 .coach-portrait-inner:hover img{transform:scale(1.06)}
 .coach-portrait-inner img{transition:transform .5s}
@@ -388,7 +396,7 @@ table.sched tr:hover td:first-child{color:var(--red)}
 .price-feats li::before{content:'✓';color:var(--red);font-weight:900;flex-shrink:0}
 .price-feats li.inc{color:var(--white)}
 .price-feats li.na{opacity:.35}
-.price-feats li.na::before{content:'✗';color:#555}
+.price-feats li.na::before{content:'<i class="fa-solid fa-xmark"></i>';color:#555}
 
 /* ── CONTACT ── */
 #contact{background:var(--black)}
@@ -641,14 +649,14 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
 
 <!-- PRELOADER -->
 <div id="preloader">
-  <div class="pl-ring"><span class="pl-glove">🥊</span></div>
+  <div class="pl-ring"><span class="pl-glove"><i class="fa-solid fa-hand-fist"></i></span></div>
   <div class="pl-title">ENTERING THE DOJO</div>
   <div class="pl-bar"><div class="pl-fill"></div></div>
 </div>
 
 <!-- NAV -->
 <nav id="navbar">
-  <a href="#hero" class="nav-logo">🥊 EIGHT <em>LIMBS</em></a>
+  <a href="#hero" class="nav-logo"><i class="fa-solid fa-hand-fist"></i> EIGHT <em>LIMBS</em></a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#programs">Programs</a></li>
@@ -673,7 +681,7 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
 
 <!-- COUNTDOWN -->
 <div class="cdbar">
-  <div class="cdbar-title">🔥 NEXT FIGHT EVENT — INTER-GYM CHAMPIONSHIP</div>
+  <div class="cdbar-title"><i class="fa-solid fa-fire"></i> NEXT FIGHT EVENT — INTER-GYM CHAMPIONSHIP</div>
   <div class="cd-wrap">
     <div class="cd-unit"><span class="cd-num" id="cdD">00</span><div class="cd-lbl">Days</div></div>
     <div class="cd-sep">:</div>
@@ -702,9 +710,9 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
     </h1>
     <p class="hero-sub"><b>Train.</b> Fight. <b>Conquer.</b></p>
     <div class="hero-btns">
-      <a href="#contact" class="btn btn-red" id="trialBtn">🥊 Book Free Trial</a>
+      <a href="#contact" class="btn btn-red" id="trialBtn"><i class="fa-solid fa-hand-fist"></i> Book Free Trial</a>
       <a href="#programs" class="btn btn-ghost">View Programs</a>
-      <a href="#combo-section" class="btn btn-gold">⚡ Try The Combo Game</a>
+      <a href="#combo-section" class="btn btn-gold"><i class="fa-solid fa-bolt"></i> Try The Combo Game</a>
     </div>
   </div>
   <div class="hero-scroll-hint">
@@ -733,7 +741,7 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
         </div>
         <div class="limbs-grid" style="margin-top:14px">
           <div class="limb" onclick="punchEffect(this,'JABS!')">
-            <span class="limb-ico">👊</span>
+            <span class="limb-ico"><i class="fa-solid fa-hand-fist"></i></span>
             <div class="limb-name">Fists</div>
             <div class="limb-tip">Jabs, crosses, hooks — the first line of attack</div>
           </div>
@@ -748,7 +756,7 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
             <div class="limb-tip">Clinch dominance. Devastating body shots.</div>
           </div>
           <div class="limb" onclick="punchEffect(this,'KICK!')">
-            <span class="limb-ico">🦴</span>
+            <span class="limb-ico"><i class="fa-solid fa-bone"></i></span>
             <div class="limb-name">Shins</div>
             <div class="limb-tip">Low kicks, teeps, roundhouses — the most powerful weapon</div>
           </div>
@@ -758,14 +766,14 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
         <div style="background:var(--dark2);border:1px solid rgba(200,16,46,.15);padding:36px;height:300px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:14px;cursor:pointer" onclick="punchEffect(this,'POWER!')" id="gymHero">
           <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(200,16,46,.08),transparent 70%)"></div>
           <div style="text-align:center;position:relative;z-index:1">
-            <div style="font-size:90px;animation:glvFloat 3s ease-in-out infinite">🥊</div>
+            <div style="font-size:90px;animation:glvFloat 3s ease-in-out infinite"><i class="fa-solid fa-hand-fist"></i></div>
             <div style="font-family:var(--f-display);font-size:22px;letter-spacing:4px;color:var(--red);margin-top:12px">PUDUR MAIN RD, CHENNAI</div>
-            <div style="font-size:12px;color:var(--white-dim);margin-top:6px;letter-spacing:2px">CLICK TO STRIKE 💥</div>
+            <div style="font-size:12px;color:var(--white-dim);margin-top:6px;letter-spacing:2px">CLICK TO STRIKE <i class="fa-solid fa-burst"></i></div>
           </div>
         </div>
         <div class="stats-row rv">
           <div class="stat"><span class="stat-n" data-target="5" data-dec="1">0</span><span class="stat-l">⭐ Rating</span></div>
-          <div class="stat"><span class="stat-n">★★★★★</span><span class="stat-l">Google Rating</span></div>
+          <div class="stat"><span class="stat-n"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><span class="stat-l">Google Rating</span></div>
           <div class="stat"><span class="stat-n" data-target="100">0</span><span class="stat-l">% Discipline</span></div>
           <div class="stat"><span class="stat-n">0</span><span class="stat-l">Excuses</span></div>
         </div>
@@ -785,7 +793,7 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
     <div class="rv" style="margin-bottom:24px">
       <div class="prog-card" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:52px;cursor:default;border-color:rgba(200,16,46,.25)" >
         <div>
-          <span class="prog-ico" style="font-size:44px">🥊</span>
+          <span class="prog-ico" style="font-size:44px"><i class="fa-solid fa-hand-fist"></i></span>
           <div class="prog-title" style="font-size:36px">MUAY THAI TRAINING</div>
           <p class="prog-desc" style="font-size:15px">One program. Every level. Coach Jeyanth trains everyone together — the same authentic Muay Thai he mastered in Thailand. Whether you're stepping in for the first time or you're an active fighter, you train side by side. That's how real gyms work.</p>
           <div class="prog-tags">
@@ -795,22 +803,22 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
           <div style="background:rgba(200,16,46,.06);border:1px solid rgba(200,16,46,.18);padding:22px;text-align:center">
-            <div style="font-size:30px;margin-bottom:8px">👊</div>
+            <div style="font-size:30px;margin-bottom:8px"><i class="fa-solid fa-hand-fist"></i></div>
             <div style="font-family:var(--f-display);font-size:15px;letter-spacing:2px;color:var(--gold)">STRIKING</div>
             <div style="font-size:11px;color:var(--white-dim);margin-top:4px;line-height:1.5">Punches, kicks, elbows, knees</div>
           </div>
           <div style="background:rgba(200,16,46,.06);border:1px solid rgba(200,16,46,.18);padding:22px;text-align:center">
-            <div style="font-size:30px;margin-bottom:8px">🤼</div>
+            <div style="font-size:30px;margin-bottom:8px"><i class="fa-solid fa-user-ninja"></i></div>
             <div style="font-family:var(--f-display);font-size:15px;letter-spacing:2px;color:var(--gold)">GRAPPLING</div>
             <div style="font-size:11px;color:var(--white-dim);margin-top:4px;line-height:1.5">Clinch, takedowns, BJJ</div>
           </div>
           <div style="background:rgba(200,16,46,.06);border:1px solid rgba(200,16,46,.18);padding:22px;text-align:center">
-            <div style="font-size:30px;margin-bottom:8px">🛡️</div>
+            <div style="font-size:30px;margin-bottom:8px"><i class="fa-solid fa-shield-halved"></i></div>
             <div style="font-family:var(--f-display);font-size:15px;letter-spacing:2px;color:var(--gold)">DEFENCE</div>
             <div style="font-size:11px;color:var(--white-dim);margin-top:4px;line-height:1.5">Guards, blocks, evasion</div>
           </div>
           <div style="background:rgba(200,16,46,.06);border:1px solid rgba(200,16,46,.18);padding:22px;text-align:center">
-            <div style="font-size:30px;margin-bottom:8px">⚡</div>
+            <div style="font-size:30px;margin-bottom:8px"><i class="fa-solid fa-bolt"></i></div>
             <div style="font-family:var(--f-display);font-size:15px;letter-spacing:2px;color:var(--gold)">CONDITIONING</div>
             <div style="font-size:11px;color:var(--white-dim);margin-top:4px;line-height:1.5">Strength, speed, endurance</div>
           </div>
@@ -819,17 +827,17 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px" class="rv">
       <div style="background:var(--dark2);border:1px solid rgba(200,16,46,.1);padding:28px;text-align:center;transition:all .3s;cursor:pointer" onmouseover="this.style.borderColor='var(--red)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(200,16,46,.1)';this.style.transform=''">
-        <div style="font-size:36px;margin-bottom:10px">🥊</div>
+        <div style="font-size:36px;margin-bottom:10px"><i class="fa-solid fa-hand-fist"></i></div>
         <div style="font-family:var(--f-display);font-size:20px;letter-spacing:2px;color:var(--white)">MUAY THAI & MMA</div>
         <div style="font-size:12px;color:var(--white-dim);margin-top:6px;line-height:1.6">Authentic technique learned straight from Thailand's finest gyms.</div>
       </div>
       <div style="background:var(--dark2);border:1px solid rgba(200,16,46,.1);padding:28px;text-align:center;transition:all .3s;cursor:pointer" onmouseover="this.style.borderColor='var(--red)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(200,16,46,.1)';this.style.transform=''">
-        <div style="font-size:36px;margin-bottom:10px">🤸</div>
+        <div style="font-size:36px;margin-bottom:10px"><i class="fa-solid fa-person-running"></i></div>
         <div style="font-family:var(--f-display);font-size:20px;letter-spacing:2px;color:var(--white)">BJJ & WRESTLING</div>
         <div style="font-size:12px;color:var(--white-dim);margin-top:6px;line-height:1.6">Ground work, submissions, takedowns for complete fighters.</div>
       </div>
       <div style="background:var(--dark2);border:1px solid rgba(200,16,46,.1);padding:28px;text-align:center;transition:all .3s;cursor:pointer" onmouseover="this.style.borderColor='var(--red)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(200,16,46,.1)';this.style.transform=''">
-        <div style="font-size:36px;margin-bottom:10px">🥋</div>
+        <div style="font-size:36px;margin-bottom:10px"><i class="fa-solid fa-user-ninja"></i></div>
         <div style="font-family:var(--f-display);font-size:20px;letter-spacing:2px;color:var(--white)">BOXING & KICKBOXING</div>
         <div style="font-size:12px;color:var(--white-dim);margin-top:6px;line-height:1.6">Stand-up striking, ring craft, combinations and footwork.</div>
       </div>
@@ -867,7 +875,7 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
         </div>
         <div class="coach-stats-bar">
           <div class="cs"><span class="cs-n">8+</span><span class="cs-l">Years</span></div>
-          <div class="cs"><span class="cs-n">5★</span><span class="cs-l">Rated</span></div>
+          <div class="cs"><span class="cs-n">5<i class="fa-solid fa-star"></i></span><span class="cs-l">Rated</span></div>
           <div class="cs"><span class="cs-n">∞</span><span class="cs-l">Dedication</span></div>
         </div>
       </div>
@@ -897,12 +905,12 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
         </div>
         <div class="coach-accolades">
           <div class="accolade"><span class="acc-ico">🇹🇭</span><div class="acc-txt"><strong>Trained in Thailand</strong>Learned authentic Muay Thai directly from Thai masters at camps in Thailand — the true source of the art</div></div>
-          <div class="accolade"><span class="acc-ico">🥊</span><div class="acc-txt"><strong>Actively Competing Fighter</strong>Still fighting regularly — every class he teaches comes from real, current, ring-tested experience</div></div>
-          <div class="accolade"><span class="acc-ico">⚡</span><div class="acc-txt"><strong>Pad Work Specialist</strong>Renowned for intense, precise pad sessions that accelerate student progress faster than any other method</div></div>
-          <div class="accolade"><span class="acc-ico">🏆</span><div class="acc-txt"><strong>Complete Fighter's Coach</strong>Teaches Muay Thai, MMA, BJJ, Wrestling, Boxing and Kickboxing — the full spectrum of combat sports</div></div>
+          <div class="accolade"><span class="acc-ico"><i class="fa-solid fa-hand-fist"></i></span><div class="acc-txt"><strong>Actively Competing Fighter</strong>Still fighting regularly — every class he teaches comes from real, current, ring-tested experience</div></div>
+          <div class="accolade"><span class="acc-ico"><i class="fa-solid fa-bolt"></i></span><div class="acc-txt"><strong>Pad Work Specialist</strong>Renowned for intense, precise pad sessions that accelerate student progress faster than any other method</div></div>
+          <div class="accolade"><span class="acc-ico"><i class="fa-solid fa-trophy"></i></span><div class="acc-txt"><strong>Complete Fighter's Coach</strong>Teaches Muay Thai, MMA, BJJ, Wrestling, Boxing and Kickboxing — the full spectrum of combat sports</div></div>
         </div>
         <div style="margin-top:32px">
-          <a href="#contact" class="btn btn-red" onclick="addRipple(event)">🥊 Train With Jeyanth</a>
+          <a href="#contact" class="btn btn-red" onclick="addRipple(event)"><i class="fa-solid fa-hand-fist"></i> Train With Jeyanth</a>
         </div>
       </div>
     </div>
@@ -944,12 +952,12 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
     </div>
     <!-- Mobile tap buttons -->
     <div id="mobileTapBtns" style="display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;max-width:400px;margin-left:auto;margin-right:auto">
-      <button onclick="mobileStrike('j')" style="background:rgba(200,16,46,.15);border:1px solid rgba(200,16,46,.4);color:var(--white);padding:16px 8px;font-family:var(--f-cond);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .15s;border-radius:2px" ontouchstart="this.style.background='rgba(200,16,46,.5)'" ontouchend="this.style.background='rgba(200,16,46,.15)'">👊 JAB</button>
+      <button onclick="mobileStrike('j')" style="background:rgba(200,16,46,.15);border:1px solid rgba(200,16,46,.4);color:var(--white);padding:16px 8px;font-family:var(--f-cond);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .15s;border-radius:2px" ontouchstart="this.style.background='rgba(200,16,46,.5)'" ontouchend="this.style.background='rgba(200,16,46,.15)'"><i class="fa-solid fa-hand-fist"></i> JAB</button>
       <button onclick="mobileStrike('k')" style="background:rgba(200,16,46,.15);border:1px solid rgba(200,16,46,.4);color:var(--white);padding:16px 8px;font-family:var(--f-cond);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .15s;border-radius:2px" ontouchstart="this.style.background='rgba(200,16,46,.5)'" ontouchend="this.style.background='rgba(200,16,46,.15)'">✊ CROSS</button>
       <button onclick="mobileStrike('l')" style="background:rgba(200,16,46,.15);border:1px solid rgba(200,16,46,.4);color:var(--white);padding:16px 8px;font-family:var(--f-cond);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .15s;border-radius:2px" ontouchstart="this.style.background='rgba(200,16,46,.5)'" ontouchend="this.style.background='rgba(200,16,46,.15)'">🤜 HOOK</button>
       <button onclick="mobileStrike('u')" style="background:rgba(212,160,23,.12);border:1px solid rgba(212,160,23,.4);color:var(--gold);padding:16px 8px;font-family:var(--f-cond);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .15s;border-radius:2px" ontouchstart="this.style.background='rgba(212,160,23,.4)'" ontouchend="this.style.background='rgba(212,160,23,.12)'">🦾 ELBOW</button>
       <button onclick="mobileStrike('i')" style="background:rgba(212,160,23,.12);border:1px solid rgba(212,160,23,.4);color:var(--gold);padding:16px 8px;font-family:var(--f-cond);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .15s;border-radius:2px" ontouchstart="this.style.background='rgba(212,160,23,.4)'" ontouchend="this.style.background='rgba(212,160,23,.12)'">🦵 KNEE</button>
-      <button onclick="mobileStrike('o')" style="background:rgba(212,160,23,.12);border:1px solid rgba(212,160,23,.4);color:var(--gold);padding:16px 8px;font-family:var(--f-cond);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .15s;border-radius:2px" ontouchstart="this.style.background='rgba(212,160,23,.4)'" ontouchend="this.style.background='rgba(212,160,23,.12)'">🦴 KICK</button>
+      <button onclick="mobileStrike('o')" style="background:rgba(212,160,23,.12);border:1px solid rgba(212,160,23,.4);color:var(--gold);padding:16px 8px;font-family:var(--f-cond);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .15s;border-radius:2px" ontouchstart="this.style.background='rgba(212,160,23,.4)'" ontouchend="this.style.background='rgba(212,160,23,.12)'"><i class="fa-solid fa-bone"></i> KICK</button>
     </div>
     <div id="comboTarget" style="margin-top:20px;font-family:var(--f-cond);font-size:14px;letter-spacing:3px;text-transform:uppercase;color:var(--white-dim);display:none"></div>
     <div id="timerBar" style="height:4px;background:var(--gray,#222);margin-top:20px;display:none;overflow:hidden"><div id="timerFill" style="height:100%;background:linear-gradient(90deg,var(--red),var(--gold));width:100%;transition:width .1s linear"></div></div>
@@ -1019,24 +1027,24 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
     </div>
     <div class="rating-hero rv">
       <span class="rating-num">5.0</span>
-      <span class="rating-stars">★★★★★</span>
+      <span class="rating-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
       <span class="rating-lbl">5 Star Google Reviews · Chennai's Best Muay Thai Gym</span>
     </div>
     <div class="rv-track-wrap">
       <div class="rv-track" id="rvTrack">
-        <div class="rv-card"><div class="rv-g">🌐</div><div class="rv-stars">★★★★★</div><p class="rv-text">Best Muay Thai gym in Chennai, hands down. Coach Jeyanth is world-class and the atmosphere is intense in the best possible way. Completely transformed my fitness and mindset.</p><div class="rv-author">Karthik R.</div><div class="rv-date">Google Review · 5 stars</div></div>
-        <div class="rv-card"><div class="rv-g">🌐</div><div class="rv-stars">★★★★★</div><p class="rv-text">Joined with zero experience. Within 3 months I was sparring. The beginner program is perfectly structured and Jeyanth never lets you slack.</p><div class="rv-author">Meenakshi S.</div><div class="rv-date">Google Review · 5 stars</div></div>
-        <div class="rv-card"><div class="rv-g">🌐</div><div class="rv-stars">★★★★★</div><p class="rv-text">Trained at gyms across India. Eight Limbs is elite. The technical quality and training culture here are unmatched. If you're serious about Muay Thai, this is the place.</p><div class="rv-author">Vikram P.</div><div class="rv-date">Google Review · 5 stars</div></div>
-        <div class="rv-card"><div class="rv-g">🌐</div><div class="rv-stars">★★★★★</div><p class="rv-text">My son trains in the kids program. The improvement in his discipline and confidence is remarkable. Coach Jeyanth is patient, safe, and incredibly skilled with young students.</p><div class="rv-author">Anitha K.</div><div class="rv-date">Google Review · 5 stars</div></div>
-        <div class="rv-card"><div class="rv-g">🌐</div><div class="rv-stars">★★★★★</div><p class="rv-text">The fight camp is brutal and brilliant. I competed for the first time after 6 months of training here. Won on points. Wouldn't have been possible without Jeyanth's coaching.</p><div class="rv-author">Suresh M.</div><div class="rv-date">Google Review · 5 stars</div></div>
-        <div class="rv-card"><div class="rv-g">🌐</div><div class="rv-stars">★★★★★</div><p class="rv-text">Personal training sessions with Coach Jeyanth are worth every rupee. He identified my technical flaws in the first session and fixed them systematically. Padwork has never looked better.</p><div class="rv-author">Deepa V.</div><div class="rv-date">Google Review · 5 stars</div></div>
+        <div class="rv-card"><div class="rv-g"><i class="fa-solid fa-globe"></i></div><div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="rv-text">Best Muay Thai gym in Chennai, hands down. Coach Jeyanth is world-class and the atmosphere is intense in the best possible way. Completely transformed my fitness and mindset.</p><div class="rv-author">Karthik R.</div><div class="rv-date">Google Review · 5 stars</div></div>
+        <div class="rv-card"><div class="rv-g"><i class="fa-solid fa-globe"></i></div><div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="rv-text">Joined with zero experience. Within 3 months I was sparring. The beginner program is perfectly structured and Jeyanth never lets you slack.</p><div class="rv-author">Meenakshi S.</div><div class="rv-date">Google Review · 5 stars</div></div>
+        <div class="rv-card"><div class="rv-g"><i class="fa-solid fa-globe"></i></div><div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="rv-text">Trained at gyms across India. Eight Limbs is elite. The technical quality and training culture here are unmatched. If you're serious about Muay Thai, this is the place.</p><div class="rv-author">Vikram P.</div><div class="rv-date">Google Review · 5 stars</div></div>
+        <div class="rv-card"><div class="rv-g"><i class="fa-solid fa-globe"></i></div><div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="rv-text">My son trains in the kids program. The improvement in his discipline and confidence is remarkable. Coach Jeyanth is patient, safe, and incredibly skilled with young students.</p><div class="rv-author">Anitha K.</div><div class="rv-date">Google Review · 5 stars</div></div>
+        <div class="rv-card"><div class="rv-g"><i class="fa-solid fa-globe"></i></div><div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="rv-text">The fight camp is brutal and brilliant. I competed for the first time after 6 months of training here. Won on points. Wouldn't have been possible without Jeyanth's coaching.</p><div class="rv-author">Suresh M.</div><div class="rv-date">Google Review · 5 stars</div></div>
+        <div class="rv-card"><div class="rv-g"><i class="fa-solid fa-globe"></i></div><div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="rv-text">Personal training sessions with Coach Jeyanth are worth every rupee. He identified my technical flaws in the first session and fixed them systematically. Padwork has never looked better.</p><div class="rv-author">Deepa V.</div><div class="rv-date">Google Review · 5 stars</div></div>
         <!-- Duplicates for infinite scroll -->
-        <div class="rv-card"><div class="rv-g">🌐</div><div class="rv-stars">★★★★★</div><p class="rv-text">Best Muay Thai gym in Chennai, hands down. Coach Jeyanth is world-class and the atmosphere is intense in the best possible way. Completely transformed my fitness and mindset.</p><div class="rv-author">Karthik R.</div><div class="rv-date">Google Review · 5 stars</div></div>
-        <div class="rv-card"><div class="rv-g">🌐</div><div class="rv-stars">★★★★★</div><p class="rv-text">Joined with zero experience. Within 3 months I was sparring. The beginner program is perfectly structured and Jeyanth never lets you slack.</p><div class="rv-author">Meenakshi S.</div><div class="rv-date">Google Review · 5 stars</div></div>
-        <div class="rv-card"><div class="rv-g">🌐</div><div class="rv-stars">★★★★★</div><p class="rv-text">Trained at gyms across India. Eight Limbs is elite. The technical quality and training culture here are unmatched. If you're serious about Muay Thai, this is the place.</p><div class="rv-author">Vikram P.</div><div class="rv-date">Google Review · 5 stars</div></div>
-        <div class="rv-card"><div class="rv-g">🌐</div><div class="rv-stars">★★★★★</div><p class="rv-text">My son trains in the kids program. The improvement in his discipline and confidence is remarkable. Coach Jeyanth is patient, safe, and incredibly skilled with young students.</p><div class="rv-author">Anitha K.</div><div class="rv-date">Google Review · 5 stars</div></div>
-        <div class="rv-card"><div class="rv-g">🌐</div><div class="rv-stars">★★★★★</div><p class="rv-text">The fight camp is brutal and brilliant. I competed for the first time after 6 months of training here. Won on points. Wouldn't have been possible without Jeyanth's coaching.</p><div class="rv-author">Suresh M.</div><div class="rv-date">Google Review · 5 stars</div></div>
-        <div class="rv-card"><div class="rv-g">🌐</div><div class="rv-stars">★★★★★</div><p class="rv-text">Personal training sessions with Coach Jeyanth are worth every rupee. He identified my technical flaws in the first session and fixed them systematically. Padwork has never looked better.</p><div class="rv-author">Deepa V.</div><div class="rv-date">Google Review · 5 stars</div></div>
+        <div class="rv-card"><div class="rv-g"><i class="fa-solid fa-globe"></i></div><div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="rv-text">Best Muay Thai gym in Chennai, hands down. Coach Jeyanth is world-class and the atmosphere is intense in the best possible way. Completely transformed my fitness and mindset.</p><div class="rv-author">Karthik R.</div><div class="rv-date">Google Review · 5 stars</div></div>
+        <div class="rv-card"><div class="rv-g"><i class="fa-solid fa-globe"></i></div><div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="rv-text">Joined with zero experience. Within 3 months I was sparring. The beginner program is perfectly structured and Jeyanth never lets you slack.</p><div class="rv-author">Meenakshi S.</div><div class="rv-date">Google Review · 5 stars</div></div>
+        <div class="rv-card"><div class="rv-g"><i class="fa-solid fa-globe"></i></div><div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="rv-text">Trained at gyms across India. Eight Limbs is elite. The technical quality and training culture here are unmatched. If you're serious about Muay Thai, this is the place.</p><div class="rv-author">Vikram P.</div><div class="rv-date">Google Review · 5 stars</div></div>
+        <div class="rv-card"><div class="rv-g"><i class="fa-solid fa-globe"></i></div><div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="rv-text">My son trains in the kids program. The improvement in his discipline and confidence is remarkable. Coach Jeyanth is patient, safe, and incredibly skilled with young students.</p><div class="rv-author">Anitha K.</div><div class="rv-date">Google Review · 5 stars</div></div>
+        <div class="rv-card"><div class="rv-g"><i class="fa-solid fa-globe"></i></div><div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="rv-text">The fight camp is brutal and brilliant. I competed for the first time after 6 months of training here. Won on points. Wouldn't have been possible without Jeyanth's coaching.</p><div class="rv-author">Suresh M.</div><div class="rv-date">Google Review · 5 stars</div></div>
+        <div class="rv-card"><div class="rv-g"><i class="fa-solid fa-globe"></i></div><div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="rv-text">Personal training sessions with Coach Jeyanth are worth every rupee. He identified my technical flaws in the first session and fixed them systematically. Padwork has never looked better.</p><div class="rv-author">Deepa V.</div><div class="rv-date">Google Review · 5 stars</div></div>
       </div>
     </div>
   </div>
@@ -1058,14 +1066,14 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
       <div class="rv-r">
         <div class="loc-info">
           <h3>STEP INTO<br>THE <em>RING</em></h3>
-          <div class="loc-item"><span class="loc-ico">📍</span><div class="loc-txt"><strong>Address</strong>Pudur Main Rd, Devanampattu, Sittu Oragadam,<br>Ambattur, Chennai, Tamil Nadu 600053</div></div>
+          <div class="loc-item"><span class="loc-ico"><i class="fa-solid fa-location-dot"></i></span><div class="loc-txt"><strong>Address</strong>Pudur Main Rd, Devanampattu, Sittu Oragadam,<br>Ambattur, Chennai, Tamil Nadu 600053</div></div>
           <div class="loc-item"><span class="loc-ico">⏰</span><div class="loc-txt"><strong>Training Hours</strong>Monday – Saturday: 6:00–7:00 AM &amp; 5:00–9:00 PM<br>Closed Sundays</div></div>
           <div class="loc-item"><span class="loc-ico">⭐</span><div class="loc-txt"><strong>Rating</strong>5.0 Stars · Google Verified · Perfect Score</div></div>
-          <div class="loc-item"><span class="loc-ico">🏋️</span><div class="loc-txt"><strong>Basic Gym Facility</strong>Strength & conditioning equipment available on-site — train your body alongside your fight skills</div></div>
+          <div class="loc-item"><span class="loc-ico"><i class="fa-solid fa-dumbbell"></i></span><div class="loc-txt"><strong>Basic Gym Facility</strong>Strength & conditioning equipment available on-site — train your body alongside your fight skills</div></div>
           <div class="loc-btns">
-            <a href="https://maps.google.com/?q=Pudur+Main+Rd+Ambattur+Chennai" target="_blank" class="btn btn-red" onclick="addRipple(event)">📍 Directions</a>
-            <a href="tel:+919384624721" class="btn btn-ghost" onclick="addRipple(event)">📞 Call</a>
-            <a href="https://wa.me/919384624721?text=Hi+Coach+Jeyanth!+I'm+interested+in+joining+Eight+Limbs+Fight+Club" target="_blank" class="btn btn-gold" onclick="addRipple(event)">💬 WhatsApp</a>
+            <a href="https://maps.google.com/?q=Pudur+Main+Rd+Ambattur+Chennai" target="_blank" class="btn btn-red" onclick="addRipple(event)"><i class="fa-solid fa-location-dot"></i> Directions</a>
+            <a href="tel:+919384624721" class="btn btn-ghost" onclick="addRipple(event)"><i class="fa-solid fa-phone"></i> Call</a>
+            <a href="https://wa.me/919384624721?text=Hi+Coach+Jeyanth!+I'm+interested+in+joining+Eight+Limbs+Fight+Club" target="_blank" class="btn btn-gold" onclick="addRipple(event)"><i class="fa-solid fa-comment"></i> WhatsApp</a>
           </div>
         </div>
       </div>
@@ -1113,7 +1121,7 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
         <a href="#contact" class="btn btn-ghost btn-block" onclick="addRipple(event)">CHOOSE 3 MONTHS</a>
       </div>
       <div class="price-card pop rv" style="transition-delay:.2s">
-        <div class="pop-badge">⚡ BEST VALUE</div>
+        <div class="pop-badge"><i class="fa-solid fa-bolt"></i> BEST VALUE</div>
         <div class="price-plan">6 Months</div>
         <div class="price-amt"><sup>₹</sup>10,000</div>
         <div class="price-period">Save ₹2,000 vs Monthly</div>
@@ -1158,7 +1166,7 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
     </div>
     <div class="ct-grid">
       <div class="rv-l">
-        <div class="glv">🥊</div>
+        <div class="glv"><i class="fa-solid fa-hand-fist"></i></div>
         <h3>READY TO <em>FIGHT?</em></h3>
         <p>Your first class with Coach Jeyanth is on us. No experience required. Just show up willing to work hard.</p>
         <p>Fill in the form and Jeyanth will personally reach out to confirm your free trial within 24 hours.</p>
@@ -1186,7 +1194,7 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
             </div>
           </div>
           <div class="fg"><label>Message (Optional)</label><textarea class="fi" rows="4" placeholder="Tell us about your goals..." style="resize:vertical"></textarea></div>
-          <button class="btn btn-red btn-block" onclick="submitForm(event)">🥊 BOOK MY FREE TRIAL WITH JEYANTH</button>
+          <button class="btn btn-red btn-block" onclick="submitForm(event)"><i class="fa-solid fa-hand-fist"></i> BOOK MY FREE TRIAL WITH JEYANTH</button>
           <p style="text-align:center;font-size:11px;color:rgba(255,255,255,.25);margin-top:10px">We respect your privacy. No spam. Ever.</p>
         </div>
       </div>
@@ -1198,7 +1206,7 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
 <footer>
   <div class="ft-grid">
     <div>
-      <div class="ft-brand">🥊 EIGHT <em>LIMBS</em> FIGHT CLUB</div>
+      <div class="ft-brand"><i class="fa-solid fa-hand-fist"></i> EIGHT <em>LIMBS</em> FIGHT CLUB</div>
       <p class="ft-tag">Chennai's premier Muay Thai training facility. Forging fighters through sweat, discipline, and the ancient Art of Eight Limbs. Coached by Jeyanth.</p>
       <div class="socials">
         <a href="https://instagram.com/the_eight_limbs_fight_club" target="_blank" class="soc" title="Instagram">
@@ -1240,19 +1248,19 @@ footer{background:var(--black);border-top:1px solid rgba(200,16,46,.18);padding:
     </div>
   </div>
   <div class="ft-bot">
-    <p>© 2025 The Eight Limbs Fight Club. All rights reserved. <em>5.0 ★ Google Rating.</em></p>
+    <p>© 2025 The Eight Limbs Fight Club. All rights reserved. <em>5.0 <i class="fa-solid fa-star"></i> Google Rating.</em></p>
     <p>+91 93846 24721 &nbsp;·&nbsp; <em>@the_eight_limbs_fight_club</em> &nbsp;·&nbsp; Coached by <em>Jeyanth</em></p>
   </div>
   <div style="text-align:right;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.04)">
     <span style="font-family:var(--f-cond);font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.18);text-transform:uppercase">
-      Powered by <strong style="color:rgba(255,255,255,.35)">Mech Streck</strong> <span style="color:var(--red);opacity:.7">✦</span> <strong style="color:rgba(255,255,255,.35)">Claude</strong>
+      Powered by <strong style="color:rgba(255,255,255,.35)">Mech Streck</strong> <span style="color:var(--red);opacity:.7"><i class="fa-solid fa-star"></i></span> <strong style="color:rgba(255,255,255,.35)">Claude</strong>
     </span>
   </div>
 </footer>
 
 <!-- FLOATING BUTTONS -->
-<a href="https://wa.me/919384624721?text=Hi+Coach+Jeyanth!+I+want+to+join+Eight+Limbs+Fight+Club" class="fl-wa" id="flWa" target="_blank">💬</a>
-<a href="#contact" class="fl-join" id="flJoin">🥊 JOIN NOW</a>
+<a href="https://wa.me/919384624721?text=Hi+Coach+Jeyanth!+I+want+to+join+Eight+Limbs+Fight+Club" class="fl-wa" id="flWa" target="_blank"><i class="fa-solid fa-comment"></i></a>
+<a href="#contact" class="fl-join" id="flJoin"><i class="fa-solid fa-hand-fist"></i> JOIN NOW</a>
 
 <script>
 // ═══════ CURSOR ═══════
@@ -1412,7 +1420,7 @@ function showToast(title,msg){
 // ═══════ BOOK CLASS ═══════
 function bookClass(name){
   doFlash();
-  showToast('CLASS SELECTED 🥊',`${name} — scroll down to complete your booking`);
+  showToast('CLASS SELECTED <i class="fa-solid fa-hand-fist"></i>',`${name} — scroll down to complete your booking`);
 }
 
 // ═══════ MODAL DATA ═══════
@@ -1476,7 +1484,7 @@ function submitForm(e){
   const btn=e.target, orig=btn.innerHTML;
   btn.innerHTML='⏳ SENDING...'; btn.disabled=true;
   setTimeout(()=>{
-    btn.innerHTML='✅ BOOKED! JEYANTH WILL CALL YOU SOON.';
+    btn.innerHTML='<i class="fa-solid fa-check"></i> BOOKED! JEYANTH WILL CALL YOU SOON.';
     btn.style.background='#00c864';
     doFlash();
     setTimeout(()=>{btn.innerHTML=orig;btn.style.background='';btn.disabled=false;},4000);
@@ -1493,7 +1501,7 @@ window.addEventListener('scroll',()=>{
 });
 
 // ═══════ PUNCH COMBO GAME ═══════
-const STRIKES={j:'JAB',k:'CROSS',l:'HOOK',u:'ELBOW ✦',i:'KNEE',o:'KICK'};
+const STRIKES={j:'JAB',k:'CROSS',l:'HOOK',u:'ELBOW <i class="fa-solid fa-star"></i>',i:'KNEE',o:'KICK'};
 const COMBOS=[
   {seq:['j','k']},
   {seq:['j','k','l']},
@@ -1504,7 +1512,7 @@ const COMBOS=[
   {seq:['k','l','i','k']},
   {seq:['j','k','l','o','i']},
 ];
-const STREAKS=['GOOD! 👊','NICE! 🔥','SOLID! ⚡','BEAST! 💥','ELITE! 🏆','JEYANTH APPROVED! 🥊'];
+const STREAKS=['GOOD! <i class="fa-solid fa-hand-fist"></i>','NICE! <i class="fa-solid fa-fire"></i>','SOLID! <i class="fa-solid fa-bolt"></i>','BEAST! <i class="fa-solid fa-burst"></i>','ELITE! <i class="fa-solid fa-trophy"></i>','JEYANTH APPROVED! <i class="fa-solid fa-hand-fist"></i>'];
 let gameActive=false,curCombo=[],curIdx=0,score=0,streak=0,highScore=0,gameTimer=null,timeLeft=30;
 
 function isMobile(){ return window.innerWidth <= 768; }
@@ -1547,7 +1555,7 @@ function nextCombo(){
 function renderCombo(){
   const d=document.getElementById('comboDisplay');
   d.innerHTML=curCombo.map((k,i)=>`<span class="combo-key ${i<curIdx?'hit':''}" id="ck${i}">${STRIKES[k]||k.toUpperCase()}</span>`).join('<span style="color:rgba(255,255,255,.15);font-size:36px;margin:0 4px">→</span>');
-  document.getElementById('comboTarget').textContent=`🥊 INPUT: ${curCombo.map(k=>k.toUpperCase()).join(' → ')}`;
+  document.getElementById('comboTarget').textContent=`<i class="fa-solid fa-hand-fist"></i> INPUT: ${curCombo.map(k=>k.toUpperCase()).join(' → ')}`;
 }
 
 function handleKey(e){
@@ -1581,7 +1589,7 @@ function handleKey(e){
     if(el){el.classList.add('miss');}
     streak=0;
     score=Math.max(0,score-5);
-    document.getElementById('streakMsg').textContent='MISS! ✗';
+    document.getElementById('streakMsg').textContent='MISS! <i class="fa-solid fa-xmark"></i>';
     updateScoreDisplay();
     setTimeout(()=>{
       if(el){el.classList.remove('miss');}
@@ -1599,12 +1607,12 @@ function endGame(){
   gameActive=false;
   clearInterval(gameTimer);
   document.removeEventListener('keydown',handleKey);
-  document.getElementById('comboDisplay').innerHTML=`<span style="font-size:28px;text-align:center;color:var(--gold);font-family:var(--f-cond);letter-spacing:3px;font-weight:700">GAME OVER! SCORE: ${score} 🏆</span>`;
+  document.getElementById('comboDisplay').innerHTML=`<span style="font-size:28px;text-align:center;color:var(--gold);font-family:var(--f-cond);letter-spacing:3px;font-weight:700">GAME OVER! SCORE: ${score} <i class="fa-solid fa-trophy"></i></span>`;
   document.getElementById('comboTarget').textContent='';
-  document.getElementById('streakMsg').textContent=score>=200?'ELITE FIGHTER! 🔥':score>=100?'SOLID FORM! 💪':'KEEP TRAINING! 🥊';
+  document.getElementById('streakMsg').textContent=score>=200?'ELITE FIGHTER! <i class="fa-solid fa-fire"></i>':score>=100?'SOLID FORM! <i class="fa-solid fa-dumbbell"></i>':'KEEP TRAINING! <i class="fa-solid fa-hand-fist"></i>';
   document.getElementById('timerFill').style.width='0%';
   doFlash();
-  showToast('FIGHT COMPLETE! 🥊',`Score: ${score} · Best Streak: ${streak} · ${score>=150?'Book a trial and get real!':'Keep training!'}`);
+  showToast('FIGHT COMPLETE! <i class="fa-solid fa-hand-fist"></i>',`Score: ${score} · Best Streak: ${streak} · ${score>=150?'Book a trial and get real!':'Keep training!'}`);
 }
 
 function resetGame(){
